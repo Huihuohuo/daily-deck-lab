@@ -1,7 +1,8 @@
-export const CATEGORIES = Object.freeze({ai: 'AI 资讯', product: '产品发现', business: '商业机会'});
+export const CATEGORIES = Object.freeze({ai: 'AI 资讯', product: '产品发现', creative: '创意交互', business: '商业机会'});
 export const FIELDS = Object.freeze({
   ai: {update: '更新内容', impact: '实际影响', conditions: '使用条件或限制'},
   product: {core_features: '核心功能或玩法', recommendation: '推荐理由', replication_difficulty: '复刻难度', ideas: '衍生创意'},
+  creative: {interaction_mechanism: '交互机制', creative_highlights: '创意亮点', implementation: '实现方式', replication_difficulty: '复刻难度', application_ideas: '应用灵感'},
   business: {demand: '需求', evidence: '需求证据', entry_point: '切入方向', difficulty: '实现难度', monetization: '变现潜力'}
 });
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -48,6 +49,8 @@ export function validateIssue(issue, expected) {
   }
   assert(issue.letter == null || typeof issue.letter === 'string', '来信必须是文本');
   assert(Object.keys(issue.sections).every(k => Object.hasOwn(CATEGORIES, k)), '日报包含未知栏目');
+  // Old V1.0 records omit creative. Normalize without mutating the supplied object.
+  if (issue.sections.creative === undefined) issue = {...issue, sections: {...issue.sections, creative: []}};
   const ids = new Set();
   for (const category of Object.keys(CATEGORIES)) {
     const items = issue.sections[category];
@@ -60,7 +63,12 @@ export function validateIssue(issue, expected) {
       for (const key of Object.keys(FIELDS[category])) assert(item[key] == null || typeof item[key] === 'string', key + ' 必须是文本');
       assert(item.tags == null || Array.isArray(item.tags) && item.tags.every(text), '标签格式不正确');
       assert(item.sources == null || Array.isArray(item.sources) && item.sources.every(s => object(s) && text(s.name) && (s.url == null || s.url === '' || safeURL(s.url))), '来源格式不正确');
-      for (const key of ['original_url', 'experience_url']) assert(item[key] == null || item[key] === '' || safeURL(item[key]), key + ' 必须是 HTTPS 链接');
+      for (const key of ['original_url', 'experience_url', ...(category === 'creative' ? ['demo_url', 'source_code_url'] : [])]) assert(item[key] == null || item[key] === '' || safeURL(item[key]), key + ' 必须是 HTTPS 链接');
+      if (category === 'creative' && item.author != null) {
+        assert(object(item.author) && (text(item.author.name) || safeURL(item.author.url)) &&
+          (item.author.name == null || text(item.author.name)) &&
+          (item.author.url == null || item.author.url === '' || safeURL(item.author.url)), '原作者格式不正确');
+      }
       if (item.image != null) assert(object(item.image) && safeURL(item.image.src, {image: true}) && text(item.image.alt) && (item.image.caption == null || typeof item.image.caption === 'string'), '配图格式不正确');
       if (item.heat != null) assert(object(item.heat) && ['label', 'evidence'].every(k => item.heat[k] == null || typeof item.heat[k] === 'string'), '热度格式不正确');
       assert(item.layout == null || ['standard', 'wide'].includes(item.layout), '未知排版类型');
@@ -68,8 +76,9 @@ export function validateIssue(issue, expected) {
   }
   return issue;
 }
-export function validateCollection(index, issues) {
+export function validateCollection(index, issues, {allowTest = true} = {}) {
   const manifest = validateIndex(index), ids = new Set();
+  if (!allowTest) assert(manifest.issues.every(entry => !entry.is_test), '正式数据禁止测试日报；请仅在 tests/fixtures 或隔离环境测试');
   assert(issues.length === manifest.issues.length, '日报数量与索引不一致');
   const byDate = new Map(issues.map(issue => [issue.date, issue]));
   for (const entry of manifest.issues) {
@@ -87,13 +96,13 @@ export function matchesQuery(row, query = '') {
   const content = [row.date, CATEGORIES[row.category] || '', item.title, item.summary,
     ...(item.tags || []), ...(item.sources || []).map(source => source.name),
     ...Object.keys(FIELDS[row.category] || {}).map(key => item[key] || ''),
-    item.heat?.label || '', item.heat?.evidence || ''].join(' ').toLocaleLowerCase();
+    item.heat?.label || '', item.heat?.evidence || '', row.category === 'creative' ? item.author?.name || '' : ''].join(' ').toLocaleLowerCase();
   return content.includes(q);
 }
 export function rowsFor(issues, category, {date = null, saved = null, query = ''} = {}) {
   return [...issues].sort((a, b) => b.date.localeCompare(a.date))
     .filter(issue => !date || issue.date === date)
-    .flatMap(issue => issue.sections[category].map(item => ({date: issue.date, is_test: issue.is_test, category, item})))
+    .flatMap(issue => (issue.sections[category] || []).map(item => ({date: issue.date, is_test: issue.is_test, category, item})))
     .filter(row => (!saved || saved.has(row.item.id)) && matchesQuery(row, query));
 }
 export function groupMonths(entries) {

@@ -6,7 +6,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const read = async path => JSON.parse(await readFile(join(root, path), 'utf8'));
 const index = validateIndex(await read('data/index.json'));
 const issues = await Promise.all(index.issues.map(entry => read('data/' + entry.date + '.json')));
-validateCollection(index, issues);
+validateCollection(index, issues, {allowTest:false});
 const files = (await readdir(join(root, 'data'))).filter(file => /^\d{4}-\d{2}-\d{2}\.json$/.test(file));
 if (files.length !== index.issues.length) throw new Error('存在未收录到索引的日报文件');
 for (const issue of issues) for (const items of Object.values(issue.sections)) for (const item of items) {

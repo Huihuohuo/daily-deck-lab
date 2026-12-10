@@ -36,7 +36,7 @@ test('switch to empty published issue: distinguish no recommendation from not pu
   const {app,document} = await setup();
   await app.navigateDate('2026-12-09');
   assert.equal(document.querySelectorAll('.story').length, 0);
-  assert.equal(document.querySelectorAll('.section .demo-note').length, 3);
+  assert.equal(document.querySelectorAll('.section .demo-note').length, 4);
   assert.ok(document.querySelector('#status').textContent.includes('2026-12-09'));
   assert.ok(document.querySelector('#ai').textContent.includes('本期已更新'));
 });

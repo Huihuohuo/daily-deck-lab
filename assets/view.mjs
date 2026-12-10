@@ -41,6 +41,12 @@ export function renderStory(document, row, category, {saved = new Set(), onSave 
   for (const [key, label] of Object.entries(FIELDS[category])) {
     if (item[key]?.trim()) full.append(paragraph(document, label, item[key]));
   }
+  if (category === 'creative' && item.author) {
+    const p = node(document, 'p', 'detail-line');
+    p.append(node(document, 'strong', '', '原作者：'));
+    p.append(item.author.url ? link(document, item.author.name || '作者主页', item.author.url) : document.createTextNode(item.author.name));
+    full.append(p);
+  }
   if (category === 'product' && item.heat) {
     if (item.heat.label?.trim()) full.append(paragraph(document, '热度', item.heat.label));
     if (item.heat.evidence?.trim()) full.append(paragraph(document, '热度依据', item.heat.evidence));
@@ -58,6 +64,8 @@ export function renderStory(document, row, category, {saved = new Set(), onSave 
   const links = node(document, 'div', 'links');
   if (item.original_url) links.append(link(document, '阅读原文', item.original_url));
   if (category === 'product' && item.experience_url) links.append(link(document, '体验产品', item.experience_url));
+  if (category === 'creative' && item.demo_url) links.append(link(document, '体验演示', item.demo_url));
+  if (category === 'creative' && item.source_code_url) links.append(link(document, '查看源码', item.source_code_url));
   if (links.childNodes.length) article.append(links);
   const times = node(document, 'div', 'story-times');
   if (item.published_at) times.append(node(document, 'span', '', '发布：' + formatTimestamp(item.published_at)));
