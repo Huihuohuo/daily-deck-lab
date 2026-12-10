@@ -7,7 +7,7 @@ export function validSavedRow(row) {
   if (!row || !Object.hasOwn(CATEGORIES, row.category) || !validDate(row.date) || typeof row.is_test !== 'boolean') return false;
   try {
     validateIssue({schema_version:1, date:row.date, updated_at:row.item.collected_at, is_test:row.is_test,
-      sections:{ai:[],product:[],business:[],[row.category]:[row.item]}});
+      sections:{ai:[],product:[],creative:[],business:[],[row.category]:[row.item]}});
     return true;
   } catch { return false; }
 }

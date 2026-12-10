@@ -31,6 +31,36 @@
       ],
       "enabled": false,
       "notes": "候选信息源；需核查原始产品与统计时间。"
+    },
+    {
+      "id": "codepen",
+      "name": "CodePen",
+      "url": "https://codepen.io/",
+      "categories": [
+        "creative"
+      ],
+      "enabled": false,
+      "notes": "候选创意交互来源；关注可运行演示和原作者，不以热度作为收录门槛。"
+    },
+    {
+      "id": "codrops",
+      "name": "Codrops",
+      "url": "https://tympanus.net/codrops/",
+      "categories": [
+        "creative"
+      ],
+      "enabled": false,
+      "notes": "候选视觉与交互来源；需核查演示、原作者及复用条件。"
+    },
+    {
+      "id": "awwwards",
+      "name": "Awwwards",
+      "url": "https://www.awwwards.com/",
+      "categories": [
+        "creative"
+      ],
+      "enabled": false,
+      "notes": "候选全球创意开发者发现入口，包含韩国等地区作品；具体作者由 ChatGPT 持续核查维护。"
     }
   ]
 }
