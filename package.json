@@ -1,0 +1,29 @@
+{
+  "name": "daily-deck",
+  "version": "1.0.0",
+  "description": "Daily Deck static newspaper",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --test",
+    "validate": "node scripts/validate-data.mjs",
+    "preview": "python3 -m http.server 8765 --bind 127.0.0.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Huihuohuo/daily-deck-lab.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Huihuohuo/daily-deck-lab/issues"
+  },
+  "homepage": "https://github.com/Huihuohuo/daily-deck-lab#readme",
+  "devDependencies": {
+    "linkedom": "^0.18.15"
+  },
+  "private": true
+}

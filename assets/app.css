@@ -1,0 +1,16 @@
+/* Data-rendered content only; the accepted prototype stylesheet stays intact. */
+main,.entries,.story{min-width:0}
+.story{overflow-wrap:anywhere}
+.story p,.full-copy{white-space:pre-line}
+.story-wide{grid-column:1/-1}
+.story-visual{margin:12px 0}
+.story-visual img{display:block;width:100%;height:auto;border-radius:8px}
+.story-visual figcaption,.source-line,.story-times{font-size:12px;color:var(--muted)}
+.story-times{display:flex;gap:4px 16px;flex-wrap:wrap;margin-top:12px}
+.source-line{margin-top:12px}
+.letter{border-bottom:1px solid var(--line);padding:12px 0 16px;color:var(--muted);font-size:14px;white-space:pre-line}
+.archive-heading{font-size:24px;margin:8px 0 14px;letter-spacing:-.03em}
+.month summary{white-space:nowrap}
+.section .demo-note{grid-column:1/-1}
+.compact .story-summary,.compact .story-times,.compact .source-line{display:none}
+@media(max-width:780px){.datebar>*{max-width:100%}.tools{flex-wrap:wrap;justify-content:flex-end}.quick{min-width:0}.quick input{width:100%}.month{display:inline-block;vertical-align:top}#dates{display:flex;gap:8px}.nav{max-width:100%}}

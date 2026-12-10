@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "openai-news",
+      "name": "OpenAI 官方新闻",
+      "url": "https://openai.com/news/",
+      "categories": [
+        "ai"
+      ],
+      "enabled": false,
+      "notes": "候选信息源；本轮不抓取资讯，正式启用前由 GPT 核查。"
+    },
+    {
+      "id": "github-trending",
+      "name": "GitHub Trending",
+      "url": "https://github.com/trending",
+      "categories": [
+        "product",
+        "business"
+      ],
+      "enabled": false,
+      "notes": "候选信息源；热度不直接等于需求或收入。"
+    },
+    {
+      "id": "product-hunt",
+      "name": "Product Hunt",
+      "url": "https://www.producthunt.com/",
+      "categories": [
+        "product"
+      ],
+      "enabled": false,
+      "notes": "候选信息源；需核查原始产品与统计时间。"
+    }
+  ]
+}
