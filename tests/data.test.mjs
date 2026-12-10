@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {CATEGORIES, beijingDate, validateIndex, validateIssue, validateCollection, rowsFor, groupMonths, safeURL} from '../assets/data.mjs';
-const read = async path => JSON.parse(await readFile(new URL('../' + path, import.meta.url)));
+const read = async path => JSON.parse(await readFile(new URL('./fixtures/' + path, import.meta.url)));
 const index = await read('data/index.json');
 const issues = await Promise.all(index.issues.map(entry => read('data/' + entry.date + '.json')));
 const copy = value => structuredClone(value);

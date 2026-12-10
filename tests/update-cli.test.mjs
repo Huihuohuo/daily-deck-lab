@@ -9,7 +9,7 @@ async function sandbox(run){
  const root=await mkdtemp(join(tmpdir(),'daily-deck-update-'));
  try{
   for(const directory of ['scripts','assets'])await mkdir(join(root,directory));
-  await cp(new URL('data',source),join(root,'data'),{recursive:true});
+  await cp(new URL('tests/fixtures/data',source),join(root,'data'),{recursive:true});
   for(const path of ['scripts/upsert-issue.mjs','scripts/update-core.mjs','assets/data.mjs'])await cp(new URL(path,source),join(root,path));
   const incoming={schema_version:1,date:'2026-12-06',updated_at:'2026-12-10T21:00:00+08:00',is_test:true,sections:{ai:[{id:'cli-test-20261206',title:'CLI 测试',summary:'明确测试数据',collected_at:'2026-12-10T21:00:00+08:00'}],product:[],business:[]}};
   await writeFile(join(root,'incoming.json'),JSON.stringify(incoming));

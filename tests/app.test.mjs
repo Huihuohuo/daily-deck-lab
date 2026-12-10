@@ -14,7 +14,7 @@ async function setup({fail = [], today = '2026-12-10T05:00:00Z', delay = {}} = {
     const path = url.replace(/^\.\//, '').split('?')[0]; requests.push({path, options});
     if (delay[path]) await new Promise(resolve => setTimeout(resolve, delay[path]));
     if (fail.includes(path)) return {ok:false,status:404};
-    return {ok:true,json:async()=>JSON.parse(await readFile(new URL(path, root), 'utf8'))};
+    return {ok:true,json:async()=>JSON.parse(await readFile(new URL('tests/fixtures/' + path, root), 'utf8'))};
   }});
   await app.start(); return {app,document,requests};
 }

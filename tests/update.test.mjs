@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {prepareUpdate,mergeIssue} from '../scripts/update-core.mjs';
-const index=JSON.parse(await readFile(new URL('../data/index.json',import.meta.url)));
-const issues=await Promise.all(index.issues.map(async entry=>JSON.parse(await readFile(new URL('../data/'+entry.date+'.json',import.meta.url)))));
+const index=JSON.parse(await readFile(new URL('./fixtures/data/index.json',import.meta.url)));
+const issues=await Promise.all(index.issues.map(async entry=>JSON.parse(await readFile(new URL('./fixtures/data/'+entry.date+'.json',import.meta.url)))));
 const clone=value=>structuredClone(value);
 function incoming(){const day=clone(issues[0]);day.updated_at='2026-12-10T20:30:00+08:00';day.sections.product=[];day.sections.business=[];return day;}
 test('new date publishes index and daily file without changing any other history',()=>{

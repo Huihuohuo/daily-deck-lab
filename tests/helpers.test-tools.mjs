@@ -23,7 +23,7 @@ export function fixture({storage=memoryStorage(),responses={},timeout=200,today=
       if(override instanceof Error)throw override;
       return {ok:true,json:async()=>structuredClone(override)};
     }
-    return {ok:true,json:async()=>JSON.parse(await readFile(new URL(path,root),'utf8'))};
+    return {ok:true,json:async()=>JSON.parse(await readFile(new URL('tests/fixtures/'+path,root),'utf8'))};
   };
   const app=createDailyDeck({document,window,fetch,now:()=>new Date(today),requestTimeoutMs:timeout});
   const click=selector=>document.querySelector(selector).click();
