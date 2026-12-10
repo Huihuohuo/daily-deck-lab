@@ -1,11 +1,37 @@
 {
   "schema_version": 1,
   "date": "2026-12-10",
-  "updated_at": "2026-12-10T13:51:24.080Z",
+  "updated_at": "2026-12-10T13:58:11.358Z",
   "is_test": false,
-  "letter": "火火，第一封来信先从可玩的知识、编程工具新动态和一张会随鼠标闪光的卡片开始。今天没有核实到足够多的韩国创意原帖，所以先不凑数。",
+  "letter": "今天重新挑选了一批可玩的网页、创意开发者作品与原作者案例。创意作品不受发布日期限制。",
   "sections": {
     "ai": [
+      {
+        "id": "20261210-dotmail",
+        "title": "OpenAI 推出 Dotmail",
+        "summary": "Dot 可拥有独立邮箱，接收邮件任务并回复；Pro、Business 率先开放，Plus 待开放。",
+        "original_url": "https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email",
+        "collected_at": "2026-12-10T13:58:11.358Z",
+        "sources": [
+          {
+            "name": "原始出处",
+            "url": "https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email"
+          }
+        ]
+      },
+      {
+        "id": "20261210-geminiwork",
+        "title": "Google 全球推出工作型 Gemini Agent",
+        "summary": "支持跨设备执行任务，并推出专用 Minis；可调用其他厂商模型。",
+        "original_url": "https://www.axios.com/2026/12/09/google-gemini-agent-openai-anthropic",
+        "collected_at": "2026-12-10T13:58:11.358Z",
+        "sources": [
+          {
+            "name": "原始出处",
+            "url": "https://www.axios.com/2026/12/09/google-gemini-agent-openai-anthropic"
+          }
+        ]
+      },
       {
         "id": "20261210-ultra",
         "title": "Google AI Ultra 开放第三方编程工具试用额度",
@@ -25,106 +51,179 @@
         "update": "支持 Amp、OpenClaw、OpenCode、Pi 等指定工具。",
         "impact": "订阅额度与 Antigravity 等现有额度分开，可用于比较不同 Agent 工作流。",
         "conditions": "试点至2027年1月9日，仅符合条件的个人 Ultra 用户；商业代码需使用付费 API。"
-      },
-      {
-        "id": "20261210-claude",
-        "title": "Claude Code 加入远程会话实时输出",
-        "summary": "12月7日发布的 v2.1.339 增加远程控制会话中的运行命令实时输出。",
-        "collected_at": "2026-12-10T13:51:24.080Z",
-        "original_url": "https://github.com/anthropics/claude-code/releases",
-        "sources": [
-          {
-            "name": "Claude Code 官方发布记录",
-            "url": "https://github.com/anthropics/claude-code/releases"
-          }
-        ],
-        "tags": [
-          "Claude Code",
-          "远程开发"
-        ],
-        "update": "Code Mode 增加 Remote Control、后台运行及 fork；远程会话可查看实时输出。",
-        "impact": "长时间运行的开发任务更容易观察进度。",
-        "conditions": "以实际安装版本及账户支持为准。"
       }
     ],
     "product": [
       {
-        "id": "20261210-game",
-        "title": "Game-Anything：把知识做成可玩的游戏",
-        "summary": "12月6日发布的开源工具链，让 AI 编程助手将学习目标转换成规则驱动的浏览器游戏。",
-        "collected_at": "2026-12-10T13:51:24.080Z",
-        "original_url": "https://github.com/HKUDS/Game-Anything",
+        "id": "20261210-littleworlds",
+        "title": "Little Worlds：十个可以随手玩的微型世界",
+        "summary": "捏果冻、吹泡泡、养花、拨动鱼缸水面，每个场景都是独立的互动玩具。",
+        "original_url": "https://github.com/ramnosan/little-worlds",
+        "collected_at": "2026-12-10T13:58:11.358Z",
         "sources": [
           {
-            "name": "HKUDS 官方仓库",
-            "url": "https://github.com/HKUDS/Game-Anything"
+            "name": "原始出处",
+            "url": "https://github.com/ramnosan/little-worlds"
           }
         ],
-        "tags": [
-          "教育游戏",
-          "Skill",
-          "开源"
+        "core_features": "鼠标和触屏操作，无分数或账号。",
+        "recommendation": "把单个令人愉悦的动作做成完整体验。"
+      },
+      {
+        "id": "20261210-tinyhumans",
+        "title": "Tiny Humans：小人们的微型社会",
+        "summary": "可以探索小人和他们的对话，像观察一张活起来的插画。",
+        "original_url": "https://github.com/thesephist/tinyhumans",
+        "collected_at": "2026-12-10T13:58:11.358Z",
+        "sources": [
+          {
+            "name": "原始出处",
+            "url": "https://github.com/thesephist/tinyhumans"
+          }
         ],
-        "core_features": "提供玩法模板、设计流程、试玩与规则验证，首发16款游戏。",
-        "recommendation": "适合研究交互式教学如何把知识嵌入游戏机制，而不是仅做答题动画。",
-        "experience_url": "https://agx.cool",
-        "replication_difficulty": "中等：可先复用模板验证单个教学关卡。",
-        "ideas": "把 AI 入门中的提示词、上下文、工具调用分别设计成可操作关卡。"
+        "experience_url": "https://tinyhumans.vercel.app",
+        "recommendation": "用简单画面表达角色之间的关系。"
+      },
+      {
+        "id": "20261210-shelf",
+        "title": "Artifact Shelf：单 HTML 创意玩具架",
+        "summary": "32 个可交互实验，包括折叠地图、肥皂膜、会发声的字体。",
+        "original_url": "https://dogum.github.io/artifact-shelf/",
+        "collected_at": "2026-12-10T13:58:11.358Z",
+        "sources": [
+          {
+            "name": "原始出处",
+            "url": "https://dogum.github.io/artifact-shelf/"
+          }
+        ],
+        "experience_url": "https://dogum.github.io/artifact-shelf/",
+        "recommendation": "每个作品都是独立文件，适合研究轻量网页创作。"
+      },
+      {
+        "id": "20261210-gaga",
+        "title": "Gaga：兔子的微型玩具房",
+        "summary": "观察并引导一只虚拟角色探索玩具，记录每日发现。",
+        "original_url": "https://hexly.ai/projects/gaga",
+        "collected_at": "2026-12-10T13:58:11.358Z",
+        "sources": [
+          {
+            "name": "原始出处",
+            "url": "https://hexly.ai/projects/gaga"
+          }
+        ],
+        "core_features": "3D 玩具房、角色行为、发现日志。"
+      },
+      {
+        "id": "20261210-sand",
+        "title": "Sandspiel：可以画出自然反应的沙盒",
+        "summary": "用不同材料画画，观察颗粒、流体与环境反应，还能分享作品。",
+        "original_url": "https://github.com/maxbittker/sandspiel",
+        "collected_at": "2026-12-10T13:58:11.358Z",
+        "sources": [
+          {
+            "name": "原始出处",
+            "url": "https://github.com/maxbittker/sandspiel"
+          }
+        ],
+        "experience_url": "https://sandspiel.club",
+        "heat": {
+          "label": "约3.2k GitHub stars",
+          "evidence": "本次检索的仓库页面显示；非实时统计。"
+        }
       }
     ],
     "creative": [
       {
-        "id": "20261210-holo",
-        "title": "可交互的镭射收藏卡",
-        "summary": "Simon Goellner 的既有作品，鼠标移动时卡片倾斜，反光与彩虹箔纹随角度变化。本期作为经典参考收录，并非今日新发布。",
-        "collected_at": "2026-12-10T13:51:24.080Z",
-        "original_url": "https://poke-holo.simey.me/",
+        "id": "20261210-daiki",
+        "title": "把作品集变成一场梦",
+        "summary": "东京设计师 Daiki Fujita 让冰晶碎片连接清醒页面与可玩的三维梦境。",
+        "original_url": "https://tympanus.net/codrops/2026/12/09/daiki-fujita-portfolio-2026/",
+        "collected_at": "2026-12-10T13:58:11.358Z",
         "sources": [
           {
-            "name": "作者演示站",
-            "url": "https://poke-holo.simey.me/"
+            "name": "原始出处",
+            "url": "https://tympanus.net/codrops/2026/12/09/daiki-fujita-portfolio-2026/"
           }
         ],
-        "tags": [
-          "光闪卡",
-          "CSS",
-          "经典参考"
+        "author": {
+          "name": "Daiki Fujita"
+        },
+        "interaction_mechanism": "触碰冰晶，进入另一个世界寻找作品。",
+        "implementation": "Three.js、GLSL、Framer、Web Audio。",
+        "application_ideas": "让作品集或数字礼物拥有两种叙事空间。"
+      },
+      {
+        "id": "20261210-6g",
+        "title": "玻璃人偶坠落的作品集",
+        "summary": "Evan Fasquelle 为首尔与巴黎的设计师 6G Studio 制作的 AI 辅助作品集，包含玻璃角色和隐藏像素游戏。",
+        "original_url": "https://tympanus.net/codrops/2026/12/04/6g-studio-portfolio/",
+        "collected_at": "2026-12-10T13:58:11.358Z",
+        "sources": [
+          {
+            "name": "原始出处",
+            "url": "https://tympanus.net/codrops/2026/12/04/6g-studio-portfolio/"
+          }
         ],
         "author": {
-          "name": "Simon Goellner"
+          "name": "Evan Fasquelle"
         },
-        "interaction_mechanism": "鼠标位置驱动卡片旋转与高光变化，点击可近距离查看。",
-        "creative_highlights": "将真实收藏卡的材质感转换成可操控的数字反馈。",
-        "implementation": "Svelte 管理交互状态，CSS 自定义属性驱动 3D transforms、渐变、混合模式与滤镜。",
-        "replication_difficulty": "中等（估计）：基础倾斜较简单，多层箔纹需细调。",
-        "application_ideas": "原创电子小卡、桌宠收藏卡、数字礼物；不要直接复制宝可梦素材。",
-        "demo_url": "https://poke-holo.simey.me/",
-        "source_code_url": "https://github.com/simeydotme/pokemon-cards-css"
+        "implementation": "Claude Code、Three.js、Meshy、Figma。",
+        "creative_highlights": "用角色与空间串联作品，而非普通卡片列表。"
+      },
+      {
+        "id": "20261210-flowers",
+        "title": "用鼠标画出 WebGL 花朵",
+        "summary": "创意开发者 Ksenia 的互动花朵实验，可在作者 CodePen 主页寻找 Draw With WebGL Flowers [2]。",
+        "original_url": "https://tympanus.net/codrops/2026/10/16/ksenia-kondrashova/",
+        "collected_at": "2026-12-10T13:58:11.358Z",
+        "sources": [
+          {
+            "name": "原始出处",
+            "url": "https://tympanus.net/codrops/2026/10/16/ksenia-kondrashova/"
+          }
+        ],
+        "author": {
+          "name": "Ksenia Kondrashova",
+          "url": "https://codepen.io/ksenia-k"
+        },
+        "application_ideas": "电子花束、手绘祝福、互动贺卡。"
+      },
+      {
+        "id": "20261210-patatap",
+        "title": "键盘变成声画玩具",
+        "summary": "每次按键触发不同声音与二维动画，组合成自己的视听表演。",
+        "original_url": "https://github.com/jonobr1/Patatap",
+        "collected_at": "2026-12-10T13:58:11.358Z",
+        "sources": [
+          {
+            "name": "原始出处",
+            "url": "https://github.com/jonobr1/Patatap"
+          }
+        ],
+        "demo_url": "https://patatap.com",
+        "source_code_url": "https://github.com/jonobr1/Patatap",
+        "author": {
+          "name": "jonobr1"
+        },
+        "implementation": "JavaScript，MIT 许可。"
       }
     ],
     "business": [
       {
-        "id": "20261210-rednote",
-        "title": "站内即玩的轻量小游戏值得验证",
-        "summary": "11月7日媒体报道小红书站内小工具出现换装、美甲及怀旧游戏等玩法。作为近期趋势观察，而非今日新增热点。",
-        "collected_at": "2026-12-10T13:51:24.080Z",
-        "original_url": "https://finance.sina.com.cn/tech/roll/2026-11-07/doc-inixwhsh4912480.shtml",
+        "id": "20261210-box",
+        "title": "从折纸箱动效到真实商业委托",
+        "summary": "Ksenia 在作者自述中提到，发布交互式纸箱教程后，收到来自多个国家纸箱企业的询问，并承接配置器项目。",
+        "original_url": "https://tympanus.net/codrops/2026/10/16/ksenia-kondrashova/",
+        "collected_at": "2026-12-10T13:58:11.358Z",
         "sources": [
           {
-            "name": "新浪科技转载报道",
-            "url": "https://finance.sina.com.cn/tech/roll/2026-11-07/doc-inixwhsh4912480.shtml"
+            "name": "原始出处",
+            "url": "https://tympanus.net/codrops/2026/10/16/ksenia-kondrashova/"
           }
         ],
-        "tags": [
-          "小红书",
-          "轻量游戏",
-          "机会假设"
-        ],
-        "demand": "无需下载、短时间即可获得互动反馈的娱乐体验。",
-        "evidence": "报道记录了站内直接打开的小工具及多种衍生玩法；未独立核实当前热度。",
-        "entry_point": "先做一个原创节日拆礼物或清洁互动，观察分享和复玩反馈。",
-        "difficulty": "轻量至中等，取决于素材与物理反馈。",
-        "monetization": "尚无收入证据；先验证传播与付费意愿，不把浏览量等同收入。"
+        "evidence": "作者本人讲述实际商业项目；未披露收入。",
+        "entry_point": "用可体验的包装、礼盒或周边配置器作为展示样品，验证定制需求。",
+        "monetization": "定制交互开发；不保证订单。"
       }
     ]
   }
