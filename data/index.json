@@ -1,5 +1,11 @@
 {
   "schema_version": 1,
   "timezone": "Asia/Shanghai",
-  "issues": []
+  "issues": [
+    {
+      "date": "2026-12-10",
+      "updated_at": "2026-12-10T13:51:24.080Z",
+      "is_test": false
+    }
+  ]
 }

@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-10",
+  "updated_at": "2026-12-10T13:51:24.080Z",
+  "is_test": false,
+  "letter": "火火，第一封来信先从可玩的知识、编程工具新动态和一张会随鼠标闪光的卡片开始。今天没有核实到足够多的韩国创意原帖，所以先不凑数。",
+  "sections": {
+    "ai": [
+      {
+        "id": "20261210-ultra",
+        "title": "Google AI Ultra 开放第三方编程工具试用额度",
+        "summary": "12月9日 Google 宣布试点：个人 Ultra 订阅者可以在指定第三方 Agent 内使用独立 Gemini 模型额度。",
+        "collected_at": "2026-12-10T13:51:24.080Z",
+        "original_url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+        "sources": [
+          {
+            "name": "Google 官方",
+            "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+          }
+        ],
+        "tags": [
+          "Gemini",
+          "Agent"
+        ],
+        "update": "支持 Amp、OpenClaw、OpenCode、Pi 等指定工具。",
+        "impact": "订阅额度与 Antigravity 等现有额度分开，可用于比较不同 Agent 工作流。",
+        "conditions": "试点至2027年1月9日，仅符合条件的个人 Ultra 用户；商业代码需使用付费 API。"
+      },
+      {
+        "id": "20261210-claude",
+        "title": "Claude Code 加入远程会话实时输出",
+        "summary": "12月7日发布的 v2.1.339 增加远程控制会话中的运行命令实时输出。",
+        "collected_at": "2026-12-10T13:51:24.080Z",
+        "original_url": "https://github.com/anthropics/claude-code/releases",
+        "sources": [
+          {
+            "name": "Claude Code 官方发布记录",
+            "url": "https://github.com/anthropics/claude-code/releases"
+          }
+        ],
+        "tags": [
+          "Claude Code",
+          "远程开发"
+        ],
+        "update": "Code Mode 增加 Remote Control、后台运行及 fork；远程会话可查看实时输出。",
+        "impact": "长时间运行的开发任务更容易观察进度。",
+        "conditions": "以实际安装版本及账户支持为准。"
+      }
+    ],
+    "product": [
+      {
+        "id": "20261210-game",
+        "title": "Game-Anything：把知识做成可玩的游戏",
+        "summary": "12月6日发布的开源工具链，让 AI 编程助手将学习目标转换成规则驱动的浏览器游戏。",
+        "collected_at": "2026-12-10T13:51:24.080Z",
+        "original_url": "https://github.com/HKUDS/Game-Anything",
+        "sources": [
+          {
+            "name": "HKUDS 官方仓库",
+            "url": "https://github.com/HKUDS/Game-Anything"
+          }
+        ],
+        "tags": [
+          "教育游戏",
+          "Skill",
+          "开源"
+        ],
+        "core_features": "提供玩法模板、设计流程、试玩与规则验证，首发16款游戏。",
+        "recommendation": "适合研究交互式教学如何把知识嵌入游戏机制，而不是仅做答题动画。",
+        "experience_url": "https://agx.cool",
+        "replication_difficulty": "中等：可先复用模板验证单个教学关卡。",
+        "ideas": "把 AI 入门中的提示词、上下文、工具调用分别设计成可操作关卡。"
+      }
+    ],
+    "creative": [
+      {
+        "id": "20261210-holo",
+        "title": "可交互的镭射收藏卡",
+        "summary": "Simon Goellner 的既有作品，鼠标移动时卡片倾斜，反光与彩虹箔纹随角度变化。本期作为经典参考收录，并非今日新发布。",
+        "collected_at": "2026-12-10T13:51:24.080Z",
+        "original_url": "https://poke-holo.simey.me/",
+        "sources": [
+          {
+            "name": "作者演示站",
+            "url": "https://poke-holo.simey.me/"
+          }
+        ],
+        "tags": [
+          "光闪卡",
+          "CSS",
+          "经典参考"
+        ],
+        "author": {
+          "name": "Simon Goellner"
+        },
+        "interaction_mechanism": "鼠标位置驱动卡片旋转与高光变化，点击可近距离查看。",
+        "creative_highlights": "将真实收藏卡的材质感转换成可操控的数字反馈。",
+        "implementation": "Svelte 管理交互状态，CSS 自定义属性驱动 3D transforms、渐变、混合模式与滤镜。",
+        "replication_difficulty": "中等（估计）：基础倾斜较简单，多层箔纹需细调。",
+        "application_ideas": "原创电子小卡、桌宠收藏卡、数字礼物；不要直接复制宝可梦素材。",
+        "demo_url": "https://poke-holo.simey.me/",
+        "source_code_url": "https://github.com/simeydotme/pokemon-cards-css"
+      }
+    ],
+    "business": [
+      {
+        "id": "20261210-rednote",
+        "title": "站内即玩的轻量小游戏值得验证",
+        "summary": "11月7日媒体报道小红书站内小工具出现换装、美甲及怀旧游戏等玩法。作为近期趋势观察，而非今日新增热点。",
+        "collected_at": "2026-12-10T13:51:24.080Z",
+        "original_url": "https://finance.sina.com.cn/tech/roll/2026-11-07/doc-inixwhsh4912480.shtml",
+        "sources": [
+          {
+            "name": "新浪科技转载报道",
+            "url": "https://finance.sina.com.cn/tech/roll/2026-11-07/doc-inixwhsh4912480.shtml"
+          }
+        ],
+        "tags": [
+          "小红书",
+          "轻量游戏",
+          "机会假设"
+        ],
+        "demand": "无需下载、短时间即可获得互动反馈的娱乐体验。",
+        "evidence": "报道记录了站内直接打开的小工具及多种衍生玩法；未独立核实当前热度。",
+        "entry_point": "先做一个原创节日拆礼物或清洁互动，观察分享和复玩反馈。",
+        "difficulty": "轻量至中等，取决于素材与物理反馈。",
+        "monetization": "尚无收入证据；先验证传播与付费意愿，不把浏览量等同收入。"
+      }
+    ]
+  }
+}
