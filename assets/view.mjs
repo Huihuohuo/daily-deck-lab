@@ -20,7 +20,7 @@ export function renderStory(document, row, category, {saved = new Set(), onSave 
   article.dataset.id = item.id;
   if (item.layout === 'wide') article.classList.add('story-wide');
   const eyebrow = node(document, 'div', 'eyebrow');
-  eyebrow.append(node(document, 'span', '', date + (is_test ? ' · 测试数据' : '')));
+  eyebrow.append(node(document, 'span', '', date + (is_test ? ' · 测试数据' : '') + (row.snapshot ? ' · 本地收藏副本' : '')));
   for (const tag of item.tags || []) eyebrow.append(node(document, 'span', 'tag', tag));
   article.append(eyebrow, node(document, 'h3', '', item.title));
   if (item.image) {
@@ -29,6 +29,10 @@ export function renderStory(document, row, category, {saved = new Set(), onSave 
     img.src = safeURL(item.image.src, {image: true}); img.alt = item.image.alt;
     img.loading = 'lazy'; img.decoding = 'async';
     figure.append(img);
+    img.addEventListener('error', () => {
+      img.hidden = true;
+      figure.append(node(document, 'figcaption', 'image-failure', '图片暂时无法加载，可继续阅读正文。'));
+    }, {once:true});
     if (item.image.caption) figure.append(node(document, 'figcaption', '', item.image.caption));
     article.append(figure);
   }

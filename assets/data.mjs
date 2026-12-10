@@ -80,12 +80,21 @@ export function validateCollection(index, issues) {
   }
   return manifest;
 }
-export function rowsFor(issues, category, {date = null, saved = null, query = ''} = {}) {
+export function matchesQuery(row, query = '') {
   const q = query.trim().toLocaleLowerCase();
+  if (!q) return true;
+  const item = row.item;
+  const content = [row.date, CATEGORIES[row.category] || '', item.title, item.summary,
+    ...(item.tags || []), ...(item.sources || []).map(source => source.name),
+    ...Object.keys(FIELDS[row.category] || {}).map(key => item[key] || ''),
+    item.heat?.label || '', item.heat?.evidence || ''].join(' ').toLocaleLowerCase();
+  return content.includes(q);
+}
+export function rowsFor(issues, category, {date = null, saved = null, query = ''} = {}) {
   return [...issues].sort((a, b) => b.date.localeCompare(a.date))
     .filter(issue => !date || issue.date === date)
-    .flatMap(issue => issue.sections[category].map(item => ({date: issue.date, is_test: issue.is_test, item})))
-    .filter(row => (!saved || saved.has(row.item.id)) && (!q || JSON.stringify(row.item).toLocaleLowerCase().includes(q)));
+    .flatMap(issue => issue.sections[category].map(item => ({date: issue.date, is_test: issue.is_test, category, item})))
+    .filter(row => (!saved || saved.has(row.item.id)) && matchesQuery(row, query));
 }
 export function groupMonths(entries) {
   const groups = new Map();

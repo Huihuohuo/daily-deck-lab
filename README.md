@@ -2,9 +2,10 @@
 
 纯静态个人资讯报刊。直接复用已验收 V1.1 HTML 原型，不引入运行时框架或 AI API。
 
-当前开发分支：`codex/daily-deck-package-01`。任务包 01 开发完成，待人工验收；未部署到现有 Pages main。
+当前开发分支：`codex/daily-deck-package-02`。任务包 01 已验收；任务包 02 开发完成，待人工验收；未部署到现有 Pages main。
 
-- [本轮验收与交接](docs/PACKAGE-01.md)
+- [任务包 02 验收与交接](docs/PACKAGE-02.md)
+- [任务包 01 交接记录](docs/PACKAGE-01.md)
 - [数据格式](docs/DATA-FORMAT.md)
 - [原测试链路说明](TESTING.md)
 
