@@ -1,4 +1,4 @@
-# Daily Deck V1 数据结构（任务包 01）
+# Daily Deck V1 数据结构
 
 本目录中的日报全部是排版和逻辑测试数据，不能视为已核实资讯。运行时不依赖 npm 包。
 
@@ -41,6 +41,6 @@ AI：`update`（更新内容）、`impact`（实际影响）、`conditions`（�
 
 `config/sources.json` 包含 schema_version 和 sources。条目包含 id、name、url、categories、enabled 和可选 notes。本轮候选源均 disabled，不开展抓取或自动维护。
 
-## 后续范围
+## 写入与发布
 
-同日去重合并、写入操作协议、自动化写入验证和生产发布约束属于任务包 03；本轮只完成读取与结构校验，不能将这些校验理解为 GitHub 写入权限控制。
+同日合并与原子提交规范见 CHATGPT-WRITER.md；可执行参考见 scripts/update-core.mjs。Pages 只发布通过校验的静态构建，不把格式校验当成 GitHub 权限控制或新闻真实性判断。正式写入前需核查目标 ChatGPT 的实际工具权限。

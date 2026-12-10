@@ -1,10 +1,10 @@
 import {readFile, readdir, access} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
-import {validateCollection, safeURL, CATEGORIES} from '../assets/data.mjs';
+import {validateCollection, validateIndex, safeURL, CATEGORIES} from '../assets/data.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = async path => JSON.parse(await readFile(join(root, path), 'utf8'));
-const index = await read('data/index.json');
+const index = validateIndex(await read('data/index.json'));
 const issues = await Promise.all(index.issues.map(entry => read('data/' + entry.date + '.json')));
 validateCollection(index, issues);
 const files = (await readdir(join(root, 'data'))).filter(file => /^\d{4}-\d{2}-\d{2}\.json$/.test(file));
